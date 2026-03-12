@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Night Market — Cyberpunk RED — Party Wiki</title>
+<style>
+:root {
+  --bg:       #0d0d0f;
+  --surface:  #15151a;
+  --border:   #2a2a35;
+  --accent:   #e4131e;
+  --accent2:  #ff6b35;
+  --text:     #d4d4d8;
+  --muted:    #71717a;
+  --heading:  #f4f4f5;
+  --link:     #f87171;
+  --link-hov: #fca5a5;
+  --code-bg:  #1e1e26;
+  --sidebar-w: 260px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+#sidebar-header {
+  padding: 1.2rem 1rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+#sidebar-header h1 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.3;
+}
+#sidebar-header .subtitle {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+#search-box {
+  width: 100%;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  margin-top: 0.6rem;
+  outline: none;
+}
+#search-box:focus { border-color: var(--accent); }
+#search-results {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-top: 0.3rem;
+  display: none;
+  max-height: 200px;
+  overflow-y: auto;
+}
+#search-results a {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+#search-results a:hover { background: var(--border); }
+nav { padding: 0.8rem 0; flex: 1; }
+nav .nav-section {
+  padding: 0.5rem 1rem 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+nav a {
+  display: block;
+  padding: 0.28rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+nav a:hover { color: var(--link-hov); background: rgba(255,255,255,0.04); }
+nav a.active { color: var(--accent); border-left-color: var(--accent); background: rgba(228,19,30,0.07); }
+
+/* ── Main content ── */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  max-width: 860px;
+  padding: 2.5rem 2.5rem 4rem;
+}
+#breadcrumb {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+#breadcrumb a { color: var(--muted); text-decoration: none; }
+#breadcrumb a:hover { color: var(--link); }
+
+/* ── Typography ── */
+h1 { font-size: 2rem; color: var(--heading); margin-bottom: 0.5rem; line-height: 1.2; }
+h2 { font-size: 1.35rem; color: var(--heading); margin: 2rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.1rem; color: var(--accent2); margin: 1.5rem 0 0.4rem; }
+h4 { font-size: 0.95rem; color: var(--text); margin: 1.2rem 0 0.3rem; }
+p  { margin-bottom: 0.9rem; }
+a  { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hov); text-decoration: underline; }
+strong { color: var(--heading); }
+em     { color: var(--accent2); font-style: italic; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+/* ── Code ── */
+code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+  color: #93c5fd;
+}
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; margin-bottom: 1rem; }
+pre code { border: none; padding: 0; background: none; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; margin-bottom: 1.2rem; font-size: 0.875rem; }
+th { background: var(--surface); color: var(--heading); font-weight: 600; padding: 0.55rem 0.75rem; text-align: left; border: 1px solid var(--border); }
+td { padding: 0.5rem 0.75rem; border: 1px solid var(--border); vertical-align: top; }
+tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+tr:hover td { background: rgba(255,255,255,0.04); }
+
+/* ── Blockquotes ── */
+blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  background: rgba(228,19,30,0.05);
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Lists ── */
+ul, ol { padding-left: 1.5rem; margin-bottom: 0.9rem; }
+li { margin-bottom: 0.25rem; }
+
+/* ── Checkboxes ── */
+input[type=checkbox] { accent-color: var(--accent); margin-right: 0.4rem; }
+
+/* ── Header bar ── */
+#topbar {
+  display: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+}
+#menu-btn { background: none; border: 1px solid var(--border); color: var(--text); padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; padding: 1.2rem 1rem 3rem; }
+  #topbar { display: flex; }
+  #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 90; }
+  #overlay.show { display: block; }
+}
+
+/* ── Red top border accent ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+  z-index: 999;
+}
+</style>
+</head>
+<body>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- Mobile top bar -->
+<div id="topbar">
+  <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span style="font-size:0.85rem;color:var(--muted)">Cyberpunk RED — Party Wiki</span>
+</div>
+
+<!-- Sidebar -->
+<aside id="sidebar">
+  <div id="sidebar-header">
+    <h1>Antoine de Lune</h1>
+    <div class="subtitle">Medtech · Session 14 · Cyberpunk RED</div>
+    <input id="search-box" type="text" placeholder="Search pages…" oninput="doSearch(this.value)">
+    <div id="search-results"></div>
+  </div>
+  <nav>
+    <div class="nav-section">Home</div>
+<a href="index.html" class="">Home</a>
+<div class="nav-section">Sessions</div>
+<a href="Session Log.html" class="">Session Log</a>
+<a href="Sessions/Session 02.html" class="">Session 02</a>
+<a href="Sessions/Session 03.html" class="">Session 03</a>
+<a href="Sessions/Session 04.html" class="">Session 04</a>
+<a href="Sessions/Session 05.html" class="">Session 05</a>
+<a href="Sessions/Session 06.html" class="">Session 06</a>
+<a href="Sessions/Session 07.html" class="">Session 07</a>
+<a href="Sessions/Session 08.html" class="">Session 08</a>
+<a href="Sessions/Session 09.html" class="">Session 09</a>
+<a href="Sessions/Session 10.html" class="">Session 10</a>
+<a href="Sessions/Session 11.html" class="">Session 11</a>
+<a href="Sessions/Session 12.html" class="">Session 12</a>
+<a href="Sessions/Session 13.html" class="">Session 13</a>
+<a href="Sessions/Session 14.html" class="">Session 14</a>
+<div class="nav-section">The Party</div>
+<a href="Party Roster.html" class="">Party Roster</a>
+<a href="Characters/Party/Antoine de Lune.html" class="">Antoine de Lune</a>
+<a href="Characters/Party/Vyper.html" class="">Vyper</a>
+<a href="Characters/Party/Horse.html" class="">Horse</a>
+<a href="Characters/Party/Null Pointer.html" class="">Null Pointer</a>
+<a href="Characters/Party/Pinky.html" class="">Pinky</a>
+<a href="Characters/Party/Pulse.html" class="">Pulse</a>
+<div class="nav-section">NPCs</div>
+<a href="NPCs.html" class="">NPCs Index</a>
+<a href="Characters/NPCs/Sutton Lee.html" class="">Sutton Lee</a>
+<a href="Characters/NPCs/Sum Ting.html" class="">Sum Ting</a>
+<a href="Characters/NPCs/Goto Dengo.html" class="">Goto Dengo</a>
+<a href="Characters/NPCs/Mr Ling Po.html" class="">Mr Ling Po</a>
+<a href="Characters/NPCs/Jamal.html" class="">Jamal</a>
+<a href="Characters/NPCs/One Shot Rodney.html" class="">One Shot Rodney</a>
+<a href="Characters/NPCs/Darril.html" class="">Darril</a>
+<a href="Characters/NPCs/Three-Toed Joe.html" class="">Three-Toed Joe</a>
+<a href="Characters/NPCs/Mamma Jamma.html" class="">Mamma Jamma</a>
+<div class="nav-section">Factions</div>
+<a href="Factions and Intel.html" class="">Factions and Intel</a>
+<a href="Factions/RINC Energy Solutions.html" class="">RINC</a>
+<a href="Factions/LCRA.html" class="">LCRA</a>
+<a href="Factions/Gold Dragons.html" class="">Gold Dragons</a>
+<a href="Factions/Maelstrom.html" class="">Maelstrom</a>
+<a href="Factions/The Animals.html" class="">The Animals</a>
+<a href="Factions/Omniagri.html" class="">Omniagri</a>
+<a href="Factions/Red Chrome Legion.html" class="">Red Chrome Legion</a>
+<a href="Factions/Weng Fang Tong.html" class="">Weng Fang Tong</a>
+<div class="nav-section">Locations</div>
+<a href="World Notes.html" class="">World Notes</a>
+<a href="Locations/Little China.html" class="">Little China</a>
+<a href="Locations/Guangbo Tower.html" class="">Guangbo Tower</a>
+<a href="Locations/Chrome Cross.html" class="">Chrome Cross</a>
+<a href="Locations/Jianmen Subway Station.html" class="">Jianmen Subway</a>
+<a href="Locations/Prosperity Gardens Tenements.html" class="">Prosperity Gardens</a>
+<a href="Locations/Club Atlantis.html" class="">Club Atlantis</a>
+<a href="Locations/Upper Marina.html" class="">Upper Marina</a>
+<a href="Locations/Heywood.html" class="">Heywood</a>
+<a href="Locations/San Morro Bridge.html" class="">San Morro Bridge</a>
+<a href="Locations/Scarlett Lady.html" class="">Scarlett Lady</a>
+<a href="Locations/H-Town.html" class="">H-Town</a>
+<div class="nav-section">Lore & World</div>
+<a href="Gig Board.html" class="">Gig Board</a>
+<a href="Night Market.html" class="active">Night Market</a>
+<a href="Wyld West.html" class="">Wyld West</a>
+<a href="Screamsheets.html" class="">Screamsheets</a>
+<a href="Spider Cyberchair.html" class="">Spider Cyberchair</a>
+  </nav>
+</aside>
+
+<!-- Main content -->
+<main id="main">
+  <div id="breadcrumb"><a href="index.html">Home</a><span> / </span><span>Night Market</span></div>
+  <h1 id="night-market">Night Market</h1>
+<p><a href="index.html">Home</a> · <a href="Gig Board.html">Gig Board</a> · <a href="Wishlist.html">Wishlist</a> · <a href="Finances.html">Finances</a></p>
+<hr />
+<blockquote>
+<p>Night Markets are irregular pop-up events offering Very Expensive (1000eb+) items unavailable at standard vendors. With a Fixer in the party, Expensive items (500eb) are accessible without trouble. Very Expensive items (1000eb+) require the fixer's contacts.</p>
+</blockquote>
+<hr />
+<h2 id="month-3-week-1">Month 3 — Week 1</h2>
+<p><strong>Host:</strong> S'Lone family (4th generation arms dealers)<br />
+<strong>Location:</strong> Car lot of GunMart Superstore, Santo Domingo<br />
+<strong>Security:</strong> Light visible security — word is Syl's extended family covers the perimeter with their sniper range</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Cost</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tactical Smart Armor (Medium Armorjack)</td>
+<td>Armour</td>
+<td>1000eb</td>
+<td>Black Chrome p.30</td>
+</tr>
+<tr>
+<td>Kendachi Mono-Guard (Heavy Melee Weapon)</td>
+<td>Weapon</td>
+<td>1000eb</td>
+<td>Black Chrome p.96</td>
+</tr>
+<tr>
+<td>Superchrome® Javelin (Sniper Rifle)</td>
+<td>Weapon</td>
+<td>1000eb</td>
+<td>Black Chrome p.120</td>
+</tr>
+<tr>
+<td>Power Rebuild (Weapon Attachment)</td>
+<td>Attachment</td>
+<td>1000eb</td>
+<td>Edgerunners Mission Kit p.30</td>
+</tr>
+<tr>
+<td>Smartgun Co-processor (European Weapon Attachment)</td>
+<td>Attachment</td>
+<td>500eb</td>
+<td>Golden Chrome p.16</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Power Rebuild mechanics:</strong> Takes 2 attachment slots. +5 critical hit damage. Ricochet attack at −4 to circumvent cover. Ignore −4 if aimed shot.</p>
+<hr />
+<h2 id="month-2-week-4">Month 2 — Week 4</h2>
+<p><strong>Host:</strong> Pinky (our own Fixer — first attempt at hosting)<br />
+<strong>Notes:</strong> Mostly low-cost and budget items. Live pig available. Only one high-value item:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Cost</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radiation Suit</td>
+<td>Gear</td>
+<td>1000eb</td>
+<td>Core p.101</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="month-2-week-3">Month 2 — Week 3</h2>
+<p><strong>Host:</strong> "The Chamber of Commerce" (consortium of fixers — "Chamber Pot" to detractors)<br />
+<strong>Location:</strong> Maintenance yard, Night City Firestation #2, Downtown</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Cost</th>
+<th>HL</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Borgware Hardened Shielding</td>
+<td>Borgware</td>
+<td>1000eb</td>
+<td>4d6</td>
+<td>Black Chrome p.17</td>
+</tr>
+<tr>
+<td>Cyberleg Option: Heavyweight Module</td>
+<td>Cyberleg</td>
+<td>500eb</td>
+<td>1d6</td>
+<td>Golden Chrome p.34</td>
+</tr>
+<tr>
+<td>Fashionware: Nano Groomers</td>
+<td>Fashionware</td>
+<td>500eb</td>
+<td>—</td>
+<td>Golden Chrome p.25</td>
+</tr>
+<tr>
+<td>Neuralware: Vehicle Link</td>
+<td>Neuralware</td>
+<td>500eb</td>
+<td>2d6</td>
+<td>Golden Chrome p.26</td>
+</tr>
+<tr>
+<td>Cyberarm Option: Superchrome Covering™</td>
+<td>Cyberarm</td>
+<td>1000eb</td>
+<td>—</td>
+<td>Core p.367</td>
+</tr>
+<tr>
+<td>Internal Cyberware: Independent Air Supply</td>
+<td>Internal</td>
+<td>1000eb</td>
+<td>1d6/2</td>
+<td>Core p.367</td>
+</tr>
+<tr>
+<td>Gear: Radiation Suit</td>
+<td>Gear</td>
+<td>1000eb</td>
+<td>—</td>
+<td>Core p.101</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="month-2-week-2">Month 2 — Week 2</h2>
+<p><strong>Host:</strong> Luie "The Street Specialist"<br />
+<strong>Notes:</strong> Affinity with fast things. Lots of skate and cycle accessories alongside:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Cost</th>
+<th>HL</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Borgware: Vermilion Linear Frame (Internal)</td>
+<td>Borgware</td>
+<td>5000eb</td>
+<td>4d6</td>
+<td>Black Chrome p.54</td>
+</tr>
+<tr>
+<td>Borgware: Self-Preservation Unit</td>
+<td>Borgware</td>
+<td>1000eb</td>
+<td>4d6</td>
+<td>Golden Chrome p.35</td>
+</tr>
+<tr>
+<td>Internal Body Cyberware: Trauma Response Nanomatrix</td>
+<td>Internal</td>
+<td>1000eb</td>
+<td>2d6</td>
+<td>Black Chrome p.22</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trauma Response Nanomatrix:</strong> Artificial organ with nanomachines. Activated once per day (as an action) to repair Skin Weave or Subdermal Armor. Hospital install required.</p>
+<hr />
+<h2 id="month-2-week-1">Month 2 — Week 1</h2>
+<p><strong>Host:</strong> Willy "Mister Amaaaze" Maze<br />
+<strong>Location:</strong> Dock 13<br />
+<strong>Protection:</strong> Thelas Elders</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Cost</th>
+<th>HL</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Borgware: Implanted Linear Frame Σ (Sigma)</td>
+<td>Borgware</td>
+<td>1000eb</td>
+<td>4d6</td>
+<td>Core p.367</td>
+</tr>
+<tr>
+<td>European Cyberaudio: Audio Dictionary</td>
+<td>Cyberaudio</td>
+<td>100eb</td>
+<td>1d6/2</td>
+<td>Golden Chrome p.29</td>
+</tr>
+<tr>
+<td>European Foundational: Excellent Quality Cyberaudio Suite</td>
+<td>Foundational</td>
+<td>1000eb</td>
+<td>2d6</td>
+<td>Golden Chrome p.24</td>
+</tr>
+<tr>
+<td>European Foundational: Excellent Quality Cyberarm</td>
+<td>Foundational</td>
+<td>1000eb</td>
+<td>2d6</td>
+<td>Golden Chrome p.24</td>
+</tr>
+<tr>
+<td>External Body: Subdermal Armor</td>
+<td>External</td>
+<td>1000eb</td>
+<td>4d6</td>
+<td>Core p.364</td>
+</tr>
+<tr>
+<td>Fashionware: High Fashion Jacket</td>
+<td>Fashionware</td>
+<td>1000eb</td>
+<td>—</td>
+<td>Core p.356</td>
+</tr>
+<tr>
+<td>European Weapon Attachment: Smart Scope</td>
+<td>Attachment</td>
+<td>500eb</td>
+<td>—</td>
+<td>Golden Chrome p.16</td>
+</tr>
+<tr>
+<td>Firearms: Nova Model 757 Cityhunter</td>
+<td>Exotic Handgun</td>
+<td>1000eb</td>
+<td>—</td>
+<td>Interface RED v.2 p.61</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sigma Linear Frame:</strong> User increases BODY to 12.<br />
+<strong>Audio Dictionary:</strong> +1 to all Language Skill Checks.<br />
+<strong>Smart Scope:</strong> 2 Cybereye option slots. Requires 2 weapon attachment slots.<br />
+<strong>Nova 757 Cityhunter:</strong> Exotic Heavy Handgun, 18-shot capacity, Smartgun Link. Can fire Smart Ammo. Ammo purchased in increments of 18 at same price as standard increments of 10.</p>
+<hr />
+<h2 id="month-1-week-5-kabuki-roundabout">Month 1 — Week 5 (Kabuki Roundabout)</h2>
+<p><strong>Location:</strong> Kabuki Roundabout</p>
+<p><strong>Fashion and Clothing:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Cost</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masetto Holo-Wear</td>
+<td>Fashionware</td>
+<td>1000eb</td>
+<td>Holographic clothing from Agent downloads. +100eb per outfit. Sets appearance to 1000eb level in sub-1000eb venues.</td>
+</tr>
+<tr>
+<td>Business Wear Jewelry</td>
+<td>Fashionware</td>
+<td>5000eb</td>
+<td>Luxury. Leadership, Presence, Authority.</td>
+</tr>
+<tr>
+<td>High Fashion Bottoms</td>
+<td>Fashionware</td>
+<td>1000eb</td>
+<td>1-in-10 Timeless</td>
+</tr>
+<tr>
+<td>High Fashion Contact Lenses</td>
+<td>Fashionware</td>
+<td>1000eb</td>
+<td>1-in-10 Timeless</td>
+</tr>
+<tr>
+<td>High Fashion Footwear</td>
+<td>Fashionware</td>
+<td>5000eb</td>
+<td>Luxury. 1-in-10 Timeless</td>
+</tr>
+<tr>
+<td>High Fashion Glasses</td>
+<td>Fashionware</td>
+<td>1000eb</td>
+<td>1-in-10 Timeless</td>
+</tr>
+<tr>
+<td>High Fashion Hat</td>
+<td>Fashionware</td>
+<td>5000eb</td>
+<td>Luxury. 1-in-10 Timeless</td>
+</tr>
+<tr>
+<td>High Fashion Jewelry</td>
+<td>Fashionware</td>
+<td>50000eb</td>
+<td>Super Luxury. Always Timeless</td>
+</tr>
+<tr>
+<td>Braindance Viewer</td>
+<td>Gear</td>
+<td>1000eb</td>
+<td>Play BDs and Elflines</td>
+</tr>
+<tr>
+<td>Cybereye Option: Radiation Detector</td>
+<td>Cybereye</td>
+<td>1000eb</td>
+<td>1d6 HL. Radiation readings within 100m displayed as blue glow</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cyberware:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Cost</th>
+<th>HL</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>External: FBC Integrated Bodyweight Coating</td>
+<td>External</td>
+<td>1000eb</td>
+<td>2d6</td>
+<td>Interface RED v.3</td>
+</tr>
+<tr>
+<td>Internal: Trauma Response Nanomatrix</td>
+<td>Internal</td>
+<td>1000eb</td>
+<td>2d6</td>
+<td>Black Chrome</td>
+</tr>
+<tr>
+<td>Neuralware: Raven Microcybernetics MicroWaldo</td>
+<td>Neuralware</td>
+<td>1000eb</td>
+<td>2d6</td>
+<td>12 Days of Cybermas</td>
+</tr>
+<tr>
+<td>Gear: Medscanner</td>
+<td>Gear</td>
+<td>1000eb</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Gear: Techscanner</td>
+<td>Gear</td>
+<td>1000eb</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MicroWaldo:</strong> Requires Cyberarm. +1 bonus to Surgery skill check.<br />
+<strong>Medscanner:</strong> +2 to First Aid and Paramedic Skills. Hospital install required. Does not stack with itself.<br />
+<strong>Techscanner:</strong> +2 to Basic Tech, Cybertech, Land/Sea/Air Vehicle Tech, Electronics/Security Tech, Weaponstech. Does not stack with itself.</p>
+<hr />
+<h2 id="month-1-week-3-south-night-city-parking-lot">Month 1 — Week 3 (South Night City Parking Lot)</h2>
+<p><strong>Host:</strong> Kanzaki Family<br />
+<strong>Location:</strong> Third level of a multilevel car park adjacent to South Cargo Village, under Pacific Blvd, canal side of Skyline South merge. Cusp of South Night City, The Glen, and the Old Combat Zone.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Cost</th>
+<th>HL</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neuralware: Hormone Regulator</td>
+<td>Neuralware</td>
+<td>1000eb</td>
+<td>2d6</td>
+<td>+1 COOL and +1 EMP. Cannot increase either to 6+. Requires Neural Link.</td>
+</tr>
+<tr>
+<td>Cyberlimb: Oversized Soviet Cyberarms (pair)</td>
+<td>Cyberarm</td>
+<td>1000eb</td>
+<td>4d6</td>
+<td>6 option slots each. Impossible to conceal. −2 REF, DEX, MOVE without BODY 10+. Counts as one item for cost/HL.</td>
+</tr>
+<tr>
+<td>External: EMP Weave</td>
+<td>External</td>
+<td>1000eb</td>
+<td>2d6</td>
+<td>+2 to Cybertech Skill when hit by EMP. Hospital install.</td>
+</tr>
+<tr>
+<td>Foundational: Excellent Quality Cyberaudio Suite</td>
+<td>Foundational</td>
+<td>1000eb</td>
+<td>2d6</td>
+<td>4 option slots.</td>
+</tr>
+<tr>
+<td>Exotic Weapon: Sanroo Hello Cutie MicroCutie</td>
+<td>Exotic Pistol</td>
+<td>1000eb</td>
+<td>—</td>
+<td>Excellent Quality Medium Pistol, 10-round mag. Hypurrburst™ mode: ROF1, 4d6 DMG, drains all remaining bullets.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="month-1-week-1-mr-ling-pos-market-little-china">Month 1 — Week 1 (Mr. Ling Po's Market, Little China)</h2>
+<p><strong>Host:</strong> Mr. Ling Po (LCRA)<br />
+<strong>Location:</strong> Little China, around the time of the Session 3 visit</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Cost</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dragoon Plating (Borgware External Body)</td>
+<td>Borgware</td>
+<td>5000eb</td>
+<td>Interface RED v.3 (Going Metal)</td>
+</tr>
+<tr>
+<td>Braindance Viewer</td>
+<td>Gear</td>
+<td>1000eb</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Medscanner</td>
+<td>Gear</td>
+<td>1000eb</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Neuralware: Berserk Implant</td>
+<td>Neuralware</td>
+<td>1000eb</td>
+<td>Edgerunners Mission Kit</td>
+</tr>
+<tr>
+<td>Reinforced Cyberlimb Upgrade</td>
+<td>Cyberware</td>
+<td>1000eb</td>
+<td>—</td>
+</tr>
+<tr>
+<td>External Body: Sycust FleshWeave</td>
+<td>External</td>
+<td>1000eb</td>
+<td>12 Days of Cybermas Danger Gal Dossier</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="fishing-expedition-loot-session-3">Fishing Expedition Loot (Session 3)</h2>
+<p><em>From Pinky's grapple-arm dive into Del Coronado Bay — salvage from a drowned Maelstrom speed freak:</em></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cred stick</td>
+<td>120eb</td>
+</tr>
+<tr>
+<td>Militech Crusher (Shotgun)</td>
+<td>Resale: 450eb. Source: 12 Days of Gunmas, Interface RED v.2 p.60</td>
+</tr>
+<tr>
+<td>12× Shotgun Shells</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CyberLegs: Corvette Legs</td>
+<td>Resale: 800eb (niche market). Source: Golden Chrome p.32</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="Wishlist.html">Wishlist</a> — items we want to buy</li>
+<li><a href="Finances.html">Finances</a> — current funds</li>
+<li><a href="Cyberware.html">Cyberware</a> — installed and tracked</li>
+<li><a href="World Notes.html">World Notes</a> — market locations</li>
+</ul>
+</main>
+
+<script>
+// ── Search ───────────────────────────────────────────────────────────────
+let searchIndex = [];
+fetch('search-index.json')
+  .then(r => r.json())
+  .then(d => searchIndex = d)
+  .catch(() => {});
+
+function doSearch(query) {
+  const box = document.getElementById('search-results');
+  if (!query || query.length < 2) { box.style.display = 'none'; return; }
+  const q = query.toLowerCase();
+  const hits = searchIndex.filter(p =>
+    p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q)
+  ).slice(0, 12);
+  if (!hits.length) { box.style.display = 'none'; return; }
+  box.innerHTML = hits.map(h =>
+    `<a href="${h.url}">${h.title}</a>`
+  ).join('');
+  box.style.display = 'block';
+}
+
+// ── Mobile sidebar ───────────────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+</script>
+</body>
+</html>

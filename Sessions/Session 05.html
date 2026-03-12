@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 05 — Cyberpunk RED — Party Wiki</title>
+<style>
+:root {
+  --bg:       #0d0d0f;
+  --surface:  #15151a;
+  --border:   #2a2a35;
+  --accent:   #e4131e;
+  --accent2:  #ff6b35;
+  --text:     #d4d4d8;
+  --muted:    #71717a;
+  --heading:  #f4f4f5;
+  --link:     #f87171;
+  --link-hov: #fca5a5;
+  --code-bg:  #1e1e26;
+  --sidebar-w: 260px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+#sidebar-header {
+  padding: 1.2rem 1rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+#sidebar-header h1 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.3;
+}
+#sidebar-header .subtitle {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+#search-box {
+  width: 100%;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  margin-top: 0.6rem;
+  outline: none;
+}
+#search-box:focus { border-color: var(--accent); }
+#search-results {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-top: 0.3rem;
+  display: none;
+  max-height: 200px;
+  overflow-y: auto;
+}
+#search-results a {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+#search-results a:hover { background: var(--border); }
+nav { padding: 0.8rem 0; flex: 1; }
+nav .nav-section {
+  padding: 0.5rem 1rem 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+nav a {
+  display: block;
+  padding: 0.28rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+nav a:hover { color: var(--link-hov); background: rgba(255,255,255,0.04); }
+nav a.active { color: var(--accent); border-left-color: var(--accent); background: rgba(228,19,30,0.07); }
+
+/* ── Main content ── */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  max-width: 860px;
+  padding: 2.5rem 2.5rem 4rem;
+}
+#breadcrumb {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+#breadcrumb a { color: var(--muted); text-decoration: none; }
+#breadcrumb a:hover { color: var(--link); }
+
+/* ── Typography ── */
+h1 { font-size: 2rem; color: var(--heading); margin-bottom: 0.5rem; line-height: 1.2; }
+h2 { font-size: 1.35rem; color: var(--heading); margin: 2rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.1rem; color: var(--accent2); margin: 1.5rem 0 0.4rem; }
+h4 { font-size: 0.95rem; color: var(--text); margin: 1.2rem 0 0.3rem; }
+p  { margin-bottom: 0.9rem; }
+a  { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hov); text-decoration: underline; }
+strong { color: var(--heading); }
+em     { color: var(--accent2); font-style: italic; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+/* ── Code ── */
+code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+  color: #93c5fd;
+}
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; margin-bottom: 1rem; }
+pre code { border: none; padding: 0; background: none; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; margin-bottom: 1.2rem; font-size: 0.875rem; }
+th { background: var(--surface); color: var(--heading); font-weight: 600; padding: 0.55rem 0.75rem; text-align: left; border: 1px solid var(--border); }
+td { padding: 0.5rem 0.75rem; border: 1px solid var(--border); vertical-align: top; }
+tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+tr:hover td { background: rgba(255,255,255,0.04); }
+
+/* ── Blockquotes ── */
+blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  background: rgba(228,19,30,0.05);
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Lists ── */
+ul, ol { padding-left: 1.5rem; margin-bottom: 0.9rem; }
+li { margin-bottom: 0.25rem; }
+
+/* ── Checkboxes ── */
+input[type=checkbox] { accent-color: var(--accent); margin-right: 0.4rem; }
+
+/* ── Header bar ── */
+#topbar {
+  display: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+}
+#menu-btn { background: none; border: 1px solid var(--border); color: var(--text); padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; padding: 1.2rem 1rem 3rem; }
+  #topbar { display: flex; }
+  #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 90; }
+  #overlay.show { display: block; }
+}
+
+/* ── Red top border accent ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+  z-index: 999;
+}
+</style>
+</head>
+<body>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- Mobile top bar -->
+<div id="topbar">
+  <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span style="font-size:0.85rem;color:var(--muted)">Cyberpunk RED — Party Wiki</span>
+</div>
+
+<!-- Sidebar -->
+<aside id="sidebar">
+  <div id="sidebar-header">
+    <h1>Antoine de Lune</h1>
+    <div class="subtitle">Medtech · Session 14 · Cyberpunk RED</div>
+    <input id="search-box" type="text" placeholder="Search pages…" oninput="doSearch(this.value)">
+    <div id="search-results"></div>
+  </div>
+  <nav>
+    <div class="nav-section">Home</div>
+<a href="../index.html" class="">Home</a>
+<div class="nav-section">Sessions</div>
+<a href="../Session Log.html" class="">Session Log</a>
+<a href="../Sessions/Session 02.html" class="">Session 02</a>
+<a href="../Sessions/Session 03.html" class="">Session 03</a>
+<a href="../Sessions/Session 04.html" class="">Session 04</a>
+<a href="../Sessions/Session 05.html" class="active">Session 05</a>
+<a href="../Sessions/Session 06.html" class="">Session 06</a>
+<a href="../Sessions/Session 07.html" class="">Session 07</a>
+<a href="../Sessions/Session 08.html" class="">Session 08</a>
+<a href="../Sessions/Session 09.html" class="">Session 09</a>
+<a href="../Sessions/Session 10.html" class="">Session 10</a>
+<a href="../Sessions/Session 11.html" class="">Session 11</a>
+<a href="../Sessions/Session 12.html" class="">Session 12</a>
+<a href="../Sessions/Session 13.html" class="">Session 13</a>
+<a href="../Sessions/Session 14.html" class="">Session 14</a>
+<div class="nav-section">The Party</div>
+<a href="../Party Roster.html" class="">Party Roster</a>
+<a href="../Characters/Party/Antoine de Lune.html" class="">Antoine de Lune</a>
+<a href="../Characters/Party/Vyper.html" class="">Vyper</a>
+<a href="../Characters/Party/Horse.html" class="">Horse</a>
+<a href="../Characters/Party/Null Pointer.html" class="">Null Pointer</a>
+<a href="../Characters/Party/Pinky.html" class="">Pinky</a>
+<a href="../Characters/Party/Pulse.html" class="">Pulse</a>
+<div class="nav-section">NPCs</div>
+<a href="../NPCs.html" class="">NPCs Index</a>
+<a href="../Characters/NPCs/Sutton Lee.html" class="">Sutton Lee</a>
+<a href="../Characters/NPCs/Sum Ting.html" class="">Sum Ting</a>
+<a href="../Characters/NPCs/Goto Dengo.html" class="">Goto Dengo</a>
+<a href="../Characters/NPCs/Mr Ling Po.html" class="">Mr Ling Po</a>
+<a href="../Characters/NPCs/Jamal.html" class="">Jamal</a>
+<a href="../Characters/NPCs/One Shot Rodney.html" class="">One Shot Rodney</a>
+<a href="../Characters/NPCs/Darril.html" class="">Darril</a>
+<a href="../Characters/NPCs/Three-Toed Joe.html" class="">Three-Toed Joe</a>
+<a href="../Characters/NPCs/Mamma Jamma.html" class="">Mamma Jamma</a>
+<div class="nav-section">Factions</div>
+<a href="../Factions and Intel.html" class="">Factions and Intel</a>
+<a href="../Factions/RINC Energy Solutions.html" class="">RINC</a>
+<a href="../Factions/LCRA.html" class="">LCRA</a>
+<a href="../Factions/Gold Dragons.html" class="">Gold Dragons</a>
+<a href="../Factions/Maelstrom.html" class="">Maelstrom</a>
+<a href="../Factions/The Animals.html" class="">The Animals</a>
+<a href="../Factions/Omniagri.html" class="">Omniagri</a>
+<a href="../Factions/Red Chrome Legion.html" class="">Red Chrome Legion</a>
+<a href="../Factions/Weng Fang Tong.html" class="">Weng Fang Tong</a>
+<div class="nav-section">Locations</div>
+<a href="../World Notes.html" class="">World Notes</a>
+<a href="../Locations/Little China.html" class="">Little China</a>
+<a href="../Locations/Guangbo Tower.html" class="">Guangbo Tower</a>
+<a href="../Locations/Chrome Cross.html" class="">Chrome Cross</a>
+<a href="../Locations/Jianmen Subway Station.html" class="">Jianmen Subway</a>
+<a href="../Locations/Prosperity Gardens Tenements.html" class="">Prosperity Gardens</a>
+<a href="../Locations/Club Atlantis.html" class="">Club Atlantis</a>
+<a href="../Locations/Upper Marina.html" class="">Upper Marina</a>
+<a href="../Locations/Heywood.html" class="">Heywood</a>
+<a href="../Locations/San Morro Bridge.html" class="">San Morro Bridge</a>
+<a href="../Locations/Scarlett Lady.html" class="">Scarlett Lady</a>
+<a href="../Locations/H-Town.html" class="">H-Town</a>
+<div class="nav-section">Lore & World</div>
+<a href="../Gig Board.html" class="">Gig Board</a>
+<a href="../Night Market.html" class="">Night Market</a>
+<a href="../Wyld West.html" class="">Wyld West</a>
+<a href="../Screamsheets.html" class="">Screamsheets</a>
+<a href="../Spider Cyberchair.html" class="">Spider Cyberchair</a>
+  </nav>
+</aside>
+
+<!-- Main content -->
+<main id="main">
+  <div id="breadcrumb"><a href="../index.html">Home</a><span> / </span><span>Sessions</span><span> / </span><span>Session 05</span></div>
+  <h1 id="session-05-the-expendables">Session 05 — The Expendables</h1>
+<p><a href="session-04.html">← Session 04</a> · <a href="Session Log.html">Session Log</a> · <a href="index.html">Home</a> · <a href="session-06.html">Session 06 →</a></p>
+<p><strong>Locations:</strong> <a href="Locations/Chrome Cross.html">Chrome Cross</a>, <a href="Locations/Little China.html">Little China</a><br />
+<strong>Key Contacts:</strong> <a href="Characters/NPCs/Sum Ting.html">Sum Ting</a>, <a href="Characters/NPCs/Darril.html">Darril</a><br />
+<strong>Gig:</strong> Chrome Cross distraction (for Gold Dragons, via LCRA restitution) — 1000 eb each</p>
+<hr />
+<h2 id="the-brief">The Brief</h2>
+<p><a href="Characters/NPCs/Sum Ting.html">Sum Ting</a>, representing <a href="Characters/NPCs/Mr Ling Po.html">Mr Ling Po</a> and the LCRA, assigned the crew a hard target as restitution for the Guangbo Tower incident. The <a href="Factions/Gold Dragons.html">Gold Dragons</a> were planning a retaliatory move against the <a href="Factions/Red Chrome Legion.html">Red Chrome Legion</a> — specifically, an assassination attempt against <strong>Vox</strong>, the RCL's Reichsführer.</p>
+<p>The crew's job: be a distraction. Draw as many RCL to the <strong>Chrome Cross</strong> — their stronghold — as possible.</p>
+<p><strong>Chrome Cross:</strong> Situated in the most lawless part of <a href="Locations/Little China.html">Little China</a>, still largely affected by 4th Corporate War destruction. A repurposed bar with a damaged structure teetering on collapse. Parking lot with salvaged cars, mismatched paint, and badly-spelled hate-speech graffiti. Full demolition would have high civilian collateral — the most desperate faceless live packed in tight around this Nazi bunker.</p>
+<p>Sum Ting was vague about what the distraction should look like.</p>
+<hr />
+<h2 id="what-happened">What Happened</h2>
+<p>The crew grapple-gunned onto the roof of Chrome Cross and descended through the structure.</p>
+<p>Inside they found <strong>Vox, Popili, and the Brimstone Shotgun</strong>.</p>
+<p>They killed Vox and Popili, recovered the shotgun and a mountain of loot.</p>
+<h3 id="haul-from-chrome-cross">Haul from Chrome Cross</h3>
+<p><strong>Rooftop:</strong><br />
+- 1× Sniper Rifle (500eb)<br />
+- 1× Excellent quality Sniper Rifle + sniping scope (1100eb)<br />
+- 2×10 sniper ammo (20eb)<br />
+- 2× cred sticks (250eb)<br />
+- 2× RCL Agent (200eb)<br />
+- 1× Airhypo (50eb)<br />
+- 1× Road Flare (10eb)</p>
+<p><strong>Barracks:</strong><br />
+- 3× assault rifles (1500eb)<br />
+- 1× excellent quality V. Heavy Pistol (500eb)<br />
+- 3× Heavy Melee Weapon (300eb)<br />
+- 5× RCL Agent (500eb)<br />
+- Assorted cred sticks (400eb)<br />
+- 1× Medtech Bag (100eb)<br />
+- 5× Speed Heal supplies<br />
+- 4× Rapidetox supplies<br />
+- 1× Airhypo (50eb)</p>
+<p><strong>Vyper's ransack of the Ripperdoc's Werkstatt:</strong><br />
+- Pharmaceutical components worth 800eb (usable for Therapy or Medtech Pharmaceuticals)</p>
+<p><strong>Antoine's ransack of Popili's quarters:</strong><br />
+- Assorted cred sticks: <strong>12,000 eb</strong><br />
+- Gang jewelry (50eb)<br />
+- <em>Private info:</em> Popili = Damien Naumann, a failed actor convinced he would've been the next action hero. Second in command to his lover Vox. Worked to give legitimacy to their leadership for gang members who didn't like taking orders from a woman.</p>
+<p><strong>Null Pointer (sewers):</strong><br />
+- Armor-Piercing Grenade (100eb)</p>
+<p><strong>From the Car Park:</strong><br />
+- Trun Disintegrator (5000eb, or further gig opportunities)</p>
+<hr />
+<h2 id="the-fallout-the-commendables">The Fallout — The Commendables</h2>
+<p>Through unofficial channels: the crew's "distraction" was the precursor to the Gold Dragons' assassination attempt against Vox. The Edgerunners getting into the firefight and hostage situation with Popili sent the RCL into scramble mode. The Gold Dragons struck — <strong>but unsuccessfully.</strong></p>
+<p><a href="Characters/NPCs/Sum Ting.html">Sum Ting</a> relayed Mr. Ling Po's praise. <strong>Bonus awarded:</strong> a new home.</p>
+<p>The LCRA offered a one-month reduced-rate rental on a Two-Bedroom Apartment (normally 2500 eb/month, offered at 2000 eb) at <a href="Locations/Prosperity Gardens Tenements.html">Prosperity Gardens Tenements</a>, centrally located in North Little China, with 40 bonus HQIP.</p>
+<hr />
+<h2 id="outcomes">Outcomes</h2>
+<ul>
+<li>✅ Chrome Cross distraction completed — 1000 eb each</li>
+<li>✅ Brimstone Shotgun recovered (for <a href="Characters/NPCs/Goto Dengo.html">Goto Dengo</a> arc)</li>
+<li>✅ Trun Disintegrator recovered — leads to <a href="Characters/NPCs/Sutton Lee.html">Sutton Lee</a> meeting</li>
+<li>🏠 New HQ: <a href="Locations/Prosperity Gardens Tenements.html">Prosperity Gardens Tenements</a> (see <a href="Lifestyle and HQ.html">Lifestyle and HQ</a>)</li>
+</ul>
+<hr />
+<h2 id="key-characters-encountered">Key Characters Encountered</h2>
+<ul>
+<li><a href="Characters/NPCs/Vox and Popili.html">Vox and Popili</a> — killed. RCL destroyed as a meaningful force.</li>
+<li><a href="Characters/NPCs/Sum Ting.html">Sum Ting</a> — praised the crew, delivered the HQ bonus</li>
+</ul>
+<hr />
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="Sessions/Session 06.html">Session 06</a> — Club Atlantis (Sutton Lee), Silk Du assassination</li>
+<li><a href="Locations/Chrome Cross.html">Chrome Cross</a> — the location</li>
+<li><a href="Factions/Red Chrome Legion.html">Red Chrome Legion</a> — destroyed</li>
+<li><a href="Factions and Intel.html#red-chrome-legion">Factions and Intel</a> — faction background</li>
+<li><a href="Characters/NPCs/Sutton Lee.html">Sutton Lee</a> — the Trun Disintegrator's owner, met next session</li>
+</ul>
+</main>
+
+<script>
+// ── Search ───────────────────────────────────────────────────────────────
+let searchIndex = [];
+fetch('../search-index.json')
+  .then(r => r.json())
+  .then(d => searchIndex = d)
+  .catch(() => {});
+
+function doSearch(query) {
+  const box = document.getElementById('search-results');
+  if (!query || query.length < 2) { box.style.display = 'none'; return; }
+  const q = query.toLowerCase();
+  const hits = searchIndex.filter(p =>
+    p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q)
+  ).slice(0, 12);
+  if (!hits.length) { box.style.display = 'none'; return; }
+  box.innerHTML = hits.map(h =>
+    `<a href="${h.url}">${h.title}</a>`
+  ).join('');
+  box.style.display = 'block';
+}
+
+// ── Mobile sidebar ───────────────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+</script>
+</body>
+</html>

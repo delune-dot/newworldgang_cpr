@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 07 — Cyberpunk RED — Party Wiki</title>
+<style>
+:root {
+  --bg:       #0d0d0f;
+  --surface:  #15151a;
+  --border:   #2a2a35;
+  --accent:   #e4131e;
+  --accent2:  #ff6b35;
+  --text:     #d4d4d8;
+  --muted:    #71717a;
+  --heading:  #f4f4f5;
+  --link:     #f87171;
+  --link-hov: #fca5a5;
+  --code-bg:  #1e1e26;
+  --sidebar-w: 260px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+#sidebar-header {
+  padding: 1.2rem 1rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+#sidebar-header h1 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.3;
+}
+#sidebar-header .subtitle {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+#search-box {
+  width: 100%;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  margin-top: 0.6rem;
+  outline: none;
+}
+#search-box:focus { border-color: var(--accent); }
+#search-results {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-top: 0.3rem;
+  display: none;
+  max-height: 200px;
+  overflow-y: auto;
+}
+#search-results a {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+#search-results a:hover { background: var(--border); }
+nav { padding: 0.8rem 0; flex: 1; }
+nav .nav-section {
+  padding: 0.5rem 1rem 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+nav a {
+  display: block;
+  padding: 0.28rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+nav a:hover { color: var(--link-hov); background: rgba(255,255,255,0.04); }
+nav a.active { color: var(--accent); border-left-color: var(--accent); background: rgba(228,19,30,0.07); }
+
+/* ── Main content ── */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  max-width: 860px;
+  padding: 2.5rem 2.5rem 4rem;
+}
+#breadcrumb {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+#breadcrumb a { color: var(--muted); text-decoration: none; }
+#breadcrumb a:hover { color: var(--link); }
+
+/* ── Typography ── */
+h1 { font-size: 2rem; color: var(--heading); margin-bottom: 0.5rem; line-height: 1.2; }
+h2 { font-size: 1.35rem; color: var(--heading); margin: 2rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.1rem; color: var(--accent2); margin: 1.5rem 0 0.4rem; }
+h4 { font-size: 0.95rem; color: var(--text); margin: 1.2rem 0 0.3rem; }
+p  { margin-bottom: 0.9rem; }
+a  { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hov); text-decoration: underline; }
+strong { color: var(--heading); }
+em     { color: var(--accent2); font-style: italic; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+/* ── Code ── */
+code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+  color: #93c5fd;
+}
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; margin-bottom: 1rem; }
+pre code { border: none; padding: 0; background: none; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; margin-bottom: 1.2rem; font-size: 0.875rem; }
+th { background: var(--surface); color: var(--heading); font-weight: 600; padding: 0.55rem 0.75rem; text-align: left; border: 1px solid var(--border); }
+td { padding: 0.5rem 0.75rem; border: 1px solid var(--border); vertical-align: top; }
+tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+tr:hover td { background: rgba(255,255,255,0.04); }
+
+/* ── Blockquotes ── */
+blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  background: rgba(228,19,30,0.05);
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Lists ── */
+ul, ol { padding-left: 1.5rem; margin-bottom: 0.9rem; }
+li { margin-bottom: 0.25rem; }
+
+/* ── Checkboxes ── */
+input[type=checkbox] { accent-color: var(--accent); margin-right: 0.4rem; }
+
+/* ── Header bar ── */
+#topbar {
+  display: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+}
+#menu-btn { background: none; border: 1px solid var(--border); color: var(--text); padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; padding: 1.2rem 1rem 3rem; }
+  #topbar { display: flex; }
+  #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 90; }
+  #overlay.show { display: block; }
+}
+
+/* ── Red top border accent ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+  z-index: 999;
+}
+</style>
+</head>
+<body>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- Mobile top bar -->
+<div id="topbar">
+  <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span style="font-size:0.85rem;color:var(--muted)">Cyberpunk RED — Party Wiki</span>
+</div>
+
+<!-- Sidebar -->
+<aside id="sidebar">
+  <div id="sidebar-header">
+    <h1>Antoine de Lune</h1>
+    <div class="subtitle">Medtech · Session 14 · Cyberpunk RED</div>
+    <input id="search-box" type="text" placeholder="Search pages…" oninput="doSearch(this.value)">
+    <div id="search-results"></div>
+  </div>
+  <nav>
+    <div class="nav-section">Home</div>
+<a href="../index.html" class="">Home</a>
+<div class="nav-section">Sessions</div>
+<a href="../Session Log.html" class="">Session Log</a>
+<a href="../Sessions/Session 02.html" class="">Session 02</a>
+<a href="../Sessions/Session 03.html" class="">Session 03</a>
+<a href="../Sessions/Session 04.html" class="">Session 04</a>
+<a href="../Sessions/Session 05.html" class="">Session 05</a>
+<a href="../Sessions/Session 06.html" class="">Session 06</a>
+<a href="../Sessions/Session 07.html" class="active">Session 07</a>
+<a href="../Sessions/Session 08.html" class="">Session 08</a>
+<a href="../Sessions/Session 09.html" class="">Session 09</a>
+<a href="../Sessions/Session 10.html" class="">Session 10</a>
+<a href="../Sessions/Session 11.html" class="">Session 11</a>
+<a href="../Sessions/Session 12.html" class="">Session 12</a>
+<a href="../Sessions/Session 13.html" class="">Session 13</a>
+<a href="../Sessions/Session 14.html" class="">Session 14</a>
+<div class="nav-section">The Party</div>
+<a href="../Party Roster.html" class="">Party Roster</a>
+<a href="../Characters/Party/Antoine de Lune.html" class="">Antoine de Lune</a>
+<a href="../Characters/Party/Vyper.html" class="">Vyper</a>
+<a href="../Characters/Party/Horse.html" class="">Horse</a>
+<a href="../Characters/Party/Null Pointer.html" class="">Null Pointer</a>
+<a href="../Characters/Party/Pinky.html" class="">Pinky</a>
+<a href="../Characters/Party/Pulse.html" class="">Pulse</a>
+<div class="nav-section">NPCs</div>
+<a href="../NPCs.html" class="">NPCs Index</a>
+<a href="../Characters/NPCs/Sutton Lee.html" class="">Sutton Lee</a>
+<a href="../Characters/NPCs/Sum Ting.html" class="">Sum Ting</a>
+<a href="../Characters/NPCs/Goto Dengo.html" class="">Goto Dengo</a>
+<a href="../Characters/NPCs/Mr Ling Po.html" class="">Mr Ling Po</a>
+<a href="../Characters/NPCs/Jamal.html" class="">Jamal</a>
+<a href="../Characters/NPCs/One Shot Rodney.html" class="">One Shot Rodney</a>
+<a href="../Characters/NPCs/Darril.html" class="">Darril</a>
+<a href="../Characters/NPCs/Three-Toed Joe.html" class="">Three-Toed Joe</a>
+<a href="../Characters/NPCs/Mamma Jamma.html" class="">Mamma Jamma</a>
+<div class="nav-section">Factions</div>
+<a href="../Factions and Intel.html" class="">Factions and Intel</a>
+<a href="../Factions/RINC Energy Solutions.html" class="">RINC</a>
+<a href="../Factions/LCRA.html" class="">LCRA</a>
+<a href="../Factions/Gold Dragons.html" class="">Gold Dragons</a>
+<a href="../Factions/Maelstrom.html" class="">Maelstrom</a>
+<a href="../Factions/The Animals.html" class="">The Animals</a>
+<a href="../Factions/Omniagri.html" class="">Omniagri</a>
+<a href="../Factions/Red Chrome Legion.html" class="">Red Chrome Legion</a>
+<a href="../Factions/Weng Fang Tong.html" class="">Weng Fang Tong</a>
+<div class="nav-section">Locations</div>
+<a href="../World Notes.html" class="">World Notes</a>
+<a href="../Locations/Little China.html" class="">Little China</a>
+<a href="../Locations/Guangbo Tower.html" class="">Guangbo Tower</a>
+<a href="../Locations/Chrome Cross.html" class="">Chrome Cross</a>
+<a href="../Locations/Jianmen Subway Station.html" class="">Jianmen Subway</a>
+<a href="../Locations/Prosperity Gardens Tenements.html" class="">Prosperity Gardens</a>
+<a href="../Locations/Club Atlantis.html" class="">Club Atlantis</a>
+<a href="../Locations/Upper Marina.html" class="">Upper Marina</a>
+<a href="../Locations/Heywood.html" class="">Heywood</a>
+<a href="../Locations/San Morro Bridge.html" class="">San Morro Bridge</a>
+<a href="../Locations/Scarlett Lady.html" class="">Scarlett Lady</a>
+<a href="../Locations/H-Town.html" class="">H-Town</a>
+<div class="nav-section">Lore & World</div>
+<a href="../Gig Board.html" class="">Gig Board</a>
+<a href="../Night Market.html" class="">Night Market</a>
+<a href="../Wyld West.html" class="">Wyld West</a>
+<a href="../Screamsheets.html" class="">Screamsheets</a>
+<a href="../Spider Cyberchair.html" class="">Spider Cyberchair</a>
+  </nav>
+</aside>
+
+<!-- Main content -->
+<main id="main">
+  <div id="breadcrumb"><a href="../index.html">Home</a><span> / </span><span>Sessions</span><span> / </span><span>Session 07</span></div>
+  <h1 id="session-07-silk-du-killed-heywood-sewers">Session 07 — Silk Du Killed / Heywood Sewers</h1>
+<p><a href="session-06.html">← Session 06</a> · <a href="Session Log.html">Session Log</a> · <a href="index.html">Home</a> · <a href="session-08.html">Session 08 →</a></p>
+<p><strong>Locations:</strong> <a href="Locations/Jianmen Subway Station.html">Jianmen Subway Station</a>, Heywood sewers (under San Morro Bridge)<br />
+<strong>Key Contacts:</strong> <a href="Characters/NPCs/Sum Ting.html">Sum Ting</a>, <a href="Characters/NPCs/One Shot Rodney.html">One Shot Rodney</a><br />
+<strong>Gigs:</strong> Assassinate Silk Du (LCRA — 2000 eb each ✅); WFT cyber-shipment heist</p>
+<hr />
+<h2 id="part-1-jianmen-subway-station-silk-du">Part 1 — Jianmen Subway Station: Silk Du</h2>
+<p>Resuming from where <a href="Sessions/Session 06.html">Session 06</a> left off — the crew had identified the WFT escalator access point.</p>
+<p>They entered the <a href="Factions/Weng Fang Tong.html">Weng Fang Tong</a> base via a <strong>flooded elevator shaft</strong>. Vyper forced open the elevator door.</p>
+<p><strong>Inside:</strong> Eastern Tiger Triad goons were out front — it turns out Silk Du had been trying to <strong>sell out his boss</strong> to the Eastern Tiger Triad.</p>
+<p>A fight broke out in the lounge. <strong>Vyper stabbed Silk Du with the ceremonial Gold Dragon dagger</strong>. Pulse took a photo. The Maelstrom chased down the Weng Fang Tong remnants.</p>
+<p>Mission complete. <strong>2000 eb each.</strong></p>
+<p>Antoine upgraded Medtech level. Pinky upgraded Fixer to 1000 eb access.</p>
+<hr />
+<h2 id="part-2-pressure-points-heywood-sewers">Part 2 — Pressure Points / Heywood Sewers</h2>
+<p><em>A later session in this same arc — Asphalt Riot and the WFT cyber-shipment.</em></p>
+<h3 id="asphalt-riot">Asphalt Riot</h3>
+<p>Taking place under the brutal concrete belly of the <strong>Heywood Industrial Zone overpass</strong> — a sprawling, echoing cathedral of urban decay. Thashers, skaters, and couriers assembled for an underground event, lifting a collective finger to the corps.</p>
+<p><strong>Vyper performed</strong> — a Noise-Op. The rest of the crew ran side hustles.</p>
+<h3 id="the-wft-cybernetics-ambush">The WFT Cybernetics Ambush</h3>
+<p>Intel (from the late Silk Du) placed a Weng Fang Tong cybernetics shipment coming through the <strong>Level 3 sewage conduits</strong> under the Morro from the Heywood Docks. These old tunnels once carried waste from the island; since the 4th Corporate War made the island's centre radioactive slag, they were wound back to partial capacity.</p>
+<p><em>"...Not by air, not by road. They're coming through the abandoned Level 3 sewage conduits under the Morro from the Heywood Docks. My boss thinks he's being clever."</em></p>
+<p>The crew accessed the tunnels via utility access points on the legs of the San Morro Bridge at water level. <a href="Characters/NPCs/One Shot Rodney.html">One Shot Rodney</a>'s contact, <strong>Three-Toed Joe</strong> (Thelas Nation sea-faring Nomads), ferried the group across the Morro for 500 eb.</p>
+<h3 id="what-went-down">What Went Down</h3>
+<ul>
+<li><strong>Pinky threw shit</strong> to distract a drone</li>
+<li><strong>Vyper</strong> stealthed from the rafters with shuriken and martial arts</li>
+<li><strong>Null Pointer</strong> hacked a robo-crab to seize control</li>
+<li>Killed the WFT operatives</li>
+<li>Rode out on the robo-crab as the tunnel collapsed</li>
+<li>Sent it back into the tunnel with an explosive to cover their tracks</li>
+</ul>
+<h3 id="score">Score</h3>
+<ul>
+<li>3× experimental body and bone lace cybernetics (3d6 Humanity Loss each)</li>
+<li>800 eb side hustle</li>
+<li>Pompadour (friend) and his Philharmonic homies had to contend with Highway Marshals after a prank at Asphalt Riot went wrong — detainment, processing, and fines.</li>
+</ul>
+<hr />
+<h2 id="outcomes">Outcomes</h2>
+<ul>
+<li>✅ Silk Du assassinated — 2000 eb each — LCRA satisfied</li>
+<li>✅ WFT cybernetics seized — 800 eb side hustle</li>
+<li>📈 Pinky: Fixer upgraded to 1000 eb access</li>
+<li>📈 Antoine: Medtech skill upgraded</li>
+</ul>
+<hr />
+<h2 id="key-characters-encountered">Key Characters Encountered</h2>
+<ul>
+<li><a href="Characters/NPCs/Silk Du.html">Silk Du</a> — assassinated with the ceremonial dagger</li>
+<li><a href="Characters/NPCs/Three-Toed Joe.html">Three-Toed Joe</a> — Thelas Nation contact established for water transport</li>
+<li>Eastern Tiger Triad — encountered at WFT base</li>
+</ul>
+<hr />
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="Sessions/Session 08.html">Session 08</a> — Scarlett Lady arc begins</li>
+<li><a href="Locations/Jianmen Subway Station.html">Jianmen Subway Station</a> — the WFT stronghold, now destroyed</li>
+<li><a href="Factions/Weng Fang Tong.html">Weng Fang Tong</a> — destroyed as a faction</li>
+<li><a href="Characters/NPCs/Three-Toed Joe.html">Three-Toed Joe</a> — water transport contact</li>
+<li><a href="Characters/NPCs/One Shot Rodney.html">One Shot Rodney</a> — provided the Three-Toed Joe contact</li>
+</ul>
+</main>
+
+<script>
+// ── Search ───────────────────────────────────────────────────────────────
+let searchIndex = [];
+fetch('../search-index.json')
+  .then(r => r.json())
+  .then(d => searchIndex = d)
+  .catch(() => {});
+
+function doSearch(query) {
+  const box = document.getElementById('search-results');
+  if (!query || query.length < 2) { box.style.display = 'none'; return; }
+  const q = query.toLowerCase();
+  const hits = searchIndex.filter(p =>
+    p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q)
+  ).slice(0, 12);
+  if (!hits.length) { box.style.display = 'none'; return; }
+  box.innerHTML = hits.map(h =>
+    `<a href="${h.url}">${h.title}</a>`
+  ).join('');
+  box.style.display = 'block';
+}
+
+// ── Mobile sidebar ───────────────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+</script>
+</body>
+</html>
